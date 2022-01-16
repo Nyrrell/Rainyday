@@ -1,14 +1,29 @@
-import { DataGrid } from '@mui/x-data-grid';
 import { Delete } from "@mui/icons-material";
+import { DataGrid } from '@mui/x-data-grid';
 import { Link } from "react-router-dom";
 import styled from "styled-components";
 import { useState } from "react";
 
 import { userList } from '../../data.js'
 
-const Container = styled.div`
-  flex: 5;
-  padding: 20px;
+const TitleContainer = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+`;
+
+const PageTitle = styled.h1``;
+
+const AddUser = styled.button`
+  width: 80px;
+  border: none;
+  padding: 5px;
+  background-color: teal;
+  cursor: pointer;
+  border-radius: 5px;
+  color: white;
+  font-size: 16px;
 `;
 
 const Button = styled.button`
@@ -37,13 +52,13 @@ const UserList = () => {
     {
       field: 'action', headerName: 'Action', width: 150,
       renderCell: (params) => {
-        return(
+        return (
           <>
             <Link to={"/admin/user/" + params.row.id}>
               <Button>Editer</Button>
             </Link>
             <Delete
-              style={{ color: '#e33838', cursor:'pointer' }}
+              style={{ color: '#e33838', cursor: 'pointer' }}
               onClick={() => handleDelete(params.row.id)}
             />
           </>
@@ -53,14 +68,20 @@ const UserList = () => {
   ];
 
   return (
-    <Container>
+    <>
+      <TitleContainer>
+        <PageTitle>Liste des utilisateurs</PageTitle>
+        <Link to={'/admin/user/new'}>
+          <AddUser>Créer</AddUser>
+        </Link>
+      </TitleContainer>
       <DataGrid
         rows={data}
         disableSelectionOnClick
         columns={columns}
         checkboxSelection
       />
-    </Container>
+    </>
   );
 };
 
