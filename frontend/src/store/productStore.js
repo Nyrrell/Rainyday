@@ -21,9 +21,9 @@ const productStore = create(
     deleteProduct: async (payload) => {
       set({ isFetching: true, error: false });
       try {
-        // TODO REMOVE BDD
+        const { data } = await userRequest.delete(`/products/${payload}`);
         set(state => {
-          state.products = state.products.filter(p => p['_id'] !== payload);
+          state.products = state.products.filter(p => p['_id'] !== data['_id']);
           state.isFetching = false;
           state.error = false;
         });
