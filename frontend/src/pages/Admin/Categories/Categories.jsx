@@ -4,6 +4,7 @@ import { Dialog } from "@mui/material";
 import styled from "styled-components";
 
 import DataTableAction from "../../../components/Admin/DataTable/DataTableAction.jsx";
+import { DataEllipsis } from "../../../components/Admin/DataTable/DataEllipsis.jsx";
 import DataTable from "../../../components/Admin/DataTable/DataTable.jsx";
 import CategoryForm from "./CategoryForm.jsx";
 import Image from "../../../components/Image.jsx";
@@ -52,13 +53,21 @@ const Categories = () => {
       type: 'actions',
       renderCell: ({ value }) => <CategoryImage src={process.env.REACT_APP_BACKEND_URL + value} alt="image"/>
     },
-    { field: 'title', headerName: 'Catégorie', flex: 1 },
-    { field: 'desc', headerName: 'Description', flex: 4 },
+    { field: 'title', headerName: 'Catégorie', cellClassName: 'main-cell', flex: 1 },
+    { field: 'desc', headerName: 'Description', flex: 3, renderCell: DataEllipsis },
     {
       field: 'visible', headerName: 'Visible', type: 'boolean',
       renderCell: ({ value }) => value
         ? <CheckCircleOutline color={"success"}/>
         : <HighlightOff color={"warning"}/>
+    },
+    {
+      field: 'createdAt', headerName: 'Ajout', type: 'date',
+      valueGetter: ({ value }) => value && new Date(value),
+    },
+    {
+      field: 'updatedAt', headerName: 'Maj', type: 'date',
+      valueGetter: ({ value }) => value && new Date(value),
     },
     {
       field: 'action', headerName: 'Action', type: 'actions',
